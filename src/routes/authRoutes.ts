@@ -21,4 +21,4 @@ router.post("/refresh", refreshAccessToken);
 // Revoke refresh token and clear cookie on logout
 router.post("/logout", logout);
 
-export default router;
+export default router;    

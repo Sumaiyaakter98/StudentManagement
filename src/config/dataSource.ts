@@ -13,4 +13,8 @@ export const AppDataSource = new DataSource({
   synchronize: true,
   logging: false,
   entities: [Student, User],
+  ssl:
+    process.env.NODE_ENV === "production"
+      ? { rejectUnauthorized: false }
+      : false,
 });

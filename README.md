@@ -1,21 +1,20 @@
 # Student Management REST API
 
-A modular, production-ready REST API for managing student records built with **Node.js**, **Express.js**, **TypeScript**, **TypeORM**, and **PostgreSQL**. This project was developed as part of the Backend Development Assessment to demonstrate clean folder architecture, custom middleware, database integration, error handling, and API testing.
+A modular REST API for managing student records built with **Node.js**, **Express.js**, **TypeScript**, **TypeORM**, and **PostgreSQL**. Developed for the Backend Development Assessment to demonstrate clean folder structure, custom middleware, database integration, error handling, and API testing.
 
 ---
 
 ## Features & Assessment Coverage
 
-- **Modular Folder Structure:** Clean separation of concerns across `config`, `entities` (models), `middleware`, `controllers`, `routes`, and `tests`.
+- **Modular Folder Structure:** Separate `config`, `controllers`, `entities`, `middleware`, and `routes` directories.
 - **Full CRUD Operations:** Create, read (all & single by ID), update, and delete student records (`name`, `email`, `age`).
 - **Custom Middleware:**
-  - Request **Logger Middleware** printing the HTTP method, request URL, and timestamp in the terminal.
-  - **Validation Middleware** verifying required fields (`name` and `email`) before creating/updating records.
-  - Built-in `express.json()` middleware for parsing JSON payloads.
-- **Database Integration:** Real persistence using **PostgreSQL** managed via **TypeORM** and **Docker Compose** (no in-memory arrays).
-- **Authentication (Extended Feature):** Dual-token JWT authentication (`Access Token` & `Refresh Token`) with register, login, refresh, and logout routes.
-- **Error Handling:** Centralized error handling middleware returning appropriate HTTP status codes (`200`, `201`, `400`, `401`, `404`, `409`, `500`) without crashing the server.
-- **Environment Security:** All secrets and database credentials are managed via environment variables (`.env`), with `.env.example` provided.
+  - Request **Logger Middleware** printing HTTP method and request URL in the terminal.
+  - **Validation Middleware** checking required fields (`name` and `email`).
+  - Built-in `express.json()` middleware for JSON payloads.
+- **Database Integration:** PostgreSQL persistence via TypeORM (no in-memory array).
+- **Authentication:** JWT access and refresh token endpoints (`register`, `login`, `refresh`, `logout`).
+- **Error Handling & Security:** Proper HTTP status codes (`200`, `201`, `400`, `401`, `404`, `500`), environment variables via `.env` (with `.env.example`), and Vercel deployment config (`vercel.json`).
 
 ---
 
@@ -24,40 +23,41 @@ A modular, production-ready REST API for managing student records built with **N
 - **Runtime:** Node.js
 - **Framework:** Express.js (TypeScript)
 - **Database & ORM:** PostgreSQL, TypeORM
-- **Authentication:** JWT (Access & Refresh Tokens), bcryptjs, cookie-parser
-- **Containerization:** Docker & Docker Compose
-- **Testing:** Postman / Thunder Client / Jest
+- **Authentication:** JWT (Access & Refresh Tokens)
+- **API Testing:** Postman
 
 ---
 
 ## Project Folder Structure
 
 ```text
-student-management-api/
+StudentManagement/
+├── dist/
+├── docker/
 ├── src/
 │   ├── config/
-│   │   └── dataSource.ts         # PostgreSQL & TypeORM database configuration
+│   │   └── dataSource.ts
 │   ├── controllers/
-│   │   ├── authController.ts     # Auth logic (register, login, refresh, logout)
-│   │   └── studentController.ts  # CRUD request logic for students
+│   │   ├── authController.ts
+│   │   └── studentController.ts
 │   ├── entities/
-│   │   ├── Student.ts            # Student database entity/model (name, email, age)
-│   │   └── User.ts               # User entity/model for authentication
+│   │   ├── Student.ts
+│   │   └── User.ts
 │   ├── middleware/
-│   │   ├── authMiddleware.ts     # JWT verification middleware
-│   │   ├── errorHandler.ts       # Centralized error handling middleware
-│   │   ├── logger.ts             # Custom request logger middleware (method & URL)
-│   │   └── validateStudent.ts    # Custom validation middleware (name, email)
+│   │   ├── authMiddleware.ts
+│   │   ├── logger.ts
+│   │   └── validateStudent.ts
 │   ├── routes/
-│   │   ├── authRoutes.ts         # Authentication API routes
-│   │   └── studentRoutes.ts      # Student API endpoints
-│   ├── app.ts                    # Express app setup, middleware, and route mounting
-│   └── server.ts                 # Database connection and server entry point
-├── .env.example                  # Example environment variables (safe to commit)
-├── .gitignore                    # Excludes node_modules, dist, and .env
-├── Dockerfile                    # Docker image configuration
-├── docker-compose.yml            # PostgreSQL container setup
+│   │   ├── authRoutes.ts
+│   │   └── studentRoutes.ts
+│   ├── app.ts
+│   └── server.ts
+├── .dockerignore
+├── .env.example
+├── .gitignore
 ├── package.json
+├── package-lock.json
+├── README.md
+├── Student Mangement.postman_collection.json
 ├── tsconfig.json
-└── README.md
-```
+└── vercel.json
